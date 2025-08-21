@@ -66,10 +66,9 @@ function showTasks(array $tasks): void
     echo "--- Your Tasks ---\n";
     foreach ($tasks as $id => $task) {
         
-        $id_str = str_pad((string)$id, 3, ' ', STR_PAD_RIGHT);
-        $status_str = str_pad($task['status'], 10, ' ', STR_PAD_RIGHT);
-        echo "ID: {$id_str} | Name: {$task['name']} | Status: {$status_str}\n";
-    }
+       
+        echo "ID: {$id} | Name: {$task['name']} | {$task['status']}\n";
+    };
     echo "------------------\n";
 }
 
@@ -119,4 +118,6 @@ function deleteTask(array &$tasks): void
 
     unset($tasks[$id]);
     echo "Task {$id} deleted successfully.\n";
+
+    
 } ?>
